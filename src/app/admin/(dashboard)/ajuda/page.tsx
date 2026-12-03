@@ -192,6 +192,12 @@ export default function AdminHelpPage() {
             Só pode existir um caixa aberto por vez. O histórico dos últimos caixas fechados fica
             guardado logo abaixo, nessa mesma tela.
           </p>
+          <p className="text-muted text-xs">
+            Por causa disso, a opção <strong className="text-heading">Cartão</strong> virou duas
+            (<strong className="text-heading">Crédito</strong> e{" "}
+            <strong className="text-heading">Débito</strong>) tanto no checkout do cliente quanto
+            no fechamento de mesa/comanda — assim o caixa bate certinho com a maquininha.
+          </p>
         </Section>
 
         <Section icon={Smartphone} title="Instalar o painel como app no celular">
