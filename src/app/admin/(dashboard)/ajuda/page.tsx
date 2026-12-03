@@ -245,7 +245,7 @@ export default function AdminHelpPage() {
 
         <Section icon={Share2} title="Divulgando o cardápio">
           <p>
-            O link do site (ex: <span className="font-mono text-xs bg-chip px-1.5 py-0.5 rounded">sistema-de-pedidos-nu.vercel.app</span>)
+            O link do site (ex: <span className="font-mono text-xs bg-chip px-1.5 py-0.5 rounded">espetinho-do-beh.vercel.app</span>)
             pode ser compartilhado direto no WhatsApp, Instagram ou impresso num QR code pra colocar
             nas mesas.
           </p>
