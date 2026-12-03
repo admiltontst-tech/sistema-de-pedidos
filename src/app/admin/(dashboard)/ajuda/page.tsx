@@ -12,6 +12,7 @@ import {
   Smartphone,
   BarChart3,
   Bell,
+  Wallet,
 } from "lucide-react";
 
 function Section({
@@ -168,6 +169,23 @@ export default function AdminHelpPage() {
           <p className="text-muted text-xs">
             Acesso do garçom: crie um login dele em Configurações → Acesso da equipe. Esse login só
             abre a tela de Mesas — sem ver Cardápio, Configurações, nem dados de outros clientes.
+          </p>
+        </Section>
+
+        <Section icon={Wallet} title="Caixa">
+          <p>
+            Na aba <strong>Caixa</strong> (só o Administrador vê essa aba), dá pra controlar o
+            dinheiro do dia:
+          </p>
+          <ol>
+            <li>No início do turno, clique em <strong>Abrir caixa</strong> e informe o valor que já está na gaveta.</li>
+            <li>A partir daí, toda venda finalizada (pedido marcado como entregue, ou conta de mesa/comanda fechada) entra automaticamente na soma, separada por Pix, Dinheiro, Crédito e Débito.</li>
+            <li>A tela mostra o total vendido e o valor em dinheiro que deveria estar na gaveta nesse momento.</li>
+            <li>No fim do turno, clique em <strong>Fechar caixa</strong> — dá pra informar o valor que você contou de verdade na gaveta, pra comparar com o esperado.</li>
+          </ol>
+          <p className="text-muted text-xs">
+            Só pode existir um caixa aberto por vez. O histórico dos últimos caixas fechados fica
+            guardado logo abaixo, nessa mesma tela.
           </p>
         </Section>
 
