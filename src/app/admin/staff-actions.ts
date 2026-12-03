@@ -34,8 +34,8 @@ export async function listStaffAccounts(): Promise<StaffAccount[]> {
 
 export async function createStaffAccount(email: string, password: string, role: StaffRole) {
   await assertIsOwnerAdmin();
-  if (!email.trim() || password.length < 6) {
-    throw new Error("E-mail válido e senha com pelo menos 6 caracteres.");
+  if (!email.trim() || password.length < 10) {
+    throw new Error("E-mail válido e senha com pelo menos 10 caracteres.");
   }
   const admin = createAdminClient();
   const { error } = await admin.auth.admin.createUser({

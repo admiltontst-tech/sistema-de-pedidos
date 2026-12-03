@@ -92,7 +92,7 @@ export function StaffAccessPanel({
           />
         </label>
         <label className="text-[12.5px] font-bold text-muted uppercase">
-          Senha (mín. 6 caracteres)
+          Senha (mín. 10 caracteres)
           <input
             type="text"
             required
