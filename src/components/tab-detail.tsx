@@ -7,8 +7,8 @@ import { Plus, Printer, Loader2, X } from "lucide-react";
 import { closeTab, cancelOrderRound } from "@/app/admin/tabs-actions";
 import { WaiterOrderBuilder } from "@/components/waiter-order-builder";
 import { formatMoney } from "@/lib/money";
-import { STATUS_META } from "@/lib/order-status";
-import type { CategoryWithProducts, Order, OrderItem, PaymentMethod, Tab } from "@/lib/types";
+import { STATUS_META, paymentLabel } from "@/lib/order-status";
+import type { CategoryWithProducts, NewPaymentMethod, Order, OrderItem, Tab } from "@/lib/types";
 
 type OrderWithItems = Order & { order_items: OrderItem[] };
 
@@ -24,7 +24,7 @@ export function TabDetail({
   const router = useRouter();
   const [adding, setAdding] = useState(false);
   const [closing, setClosing] = useState(false);
-  const [payment, setPayment] = useState<PaymentMethod>("pix");
+  const [payment, setPayment] = useState<NewPaymentMethod>("pix");
   const [saving, setSaving] = useState(false);
 
   const activeOrders = orders.filter((o) => o.status !== "cancelado");
@@ -137,17 +137,17 @@ export function TabDetail({
             <div className="bg-surface border border-border rounded-2xl p-4 flex flex-col gap-3">
               <div className="font-bold text-heading">Fechar conta — {formatMoney(total)}</div>
               <div className="flex gap-2 flex-wrap">
-                {(["pix", "dinheiro", "cartao"] as PaymentMethod[]).map((p) => (
+                {(["pix", "dinheiro", "credito", "debito"] as NewPaymentMethod[]).map((p) => (
                   <button
                     key={p}
                     onClick={() => setPayment(p)}
-                    className={`px-3.5 py-2 rounded-lg border-[1.5px] text-[13px] font-semibold capitalize ${
+                    className={`px-3.5 py-2 rounded-lg border-[1.5px] text-[13px] font-semibold ${
                       payment === p
                         ? "border-accent bg-accent/10 text-accent-dark"
                         : "border-border text-foreground/80"
                     }`}
                   >
-                    {p === "cartao" ? "Cartão" : p}
+                    {paymentLabel(p)}
                   </button>
                 ))}
               </div>

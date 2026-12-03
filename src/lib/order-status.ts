@@ -16,7 +16,13 @@ export const OPEN_STATUSES: OrderStatus[] = [
   "saiu_para_entrega",
 ];
 
-const PAYMENT_LABEL: Record<PaymentMethod, string> = { pix: "Pix", dinheiro: "Dinheiro", cartao: "Cartão" };
+const PAYMENT_LABEL: Record<PaymentMethod, string> = {
+  pix: "Pix",
+  dinheiro: "Dinheiro",
+  cartao: "Cartão",
+  credito: "Crédito",
+  debito: "Débito",
+};
 
 export function paymentLabel(method: PaymentMethod | null) {
   if (!method) return "A combinar";

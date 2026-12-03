@@ -2,13 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, UtensilsCrossed, Settings, HelpCircle, ShieldCheck, LayoutGrid } from "lucide-react";
+import {
+  ClipboardList,
+  UtensilsCrossed,
+  Settings,
+  HelpCircle,
+  ShieldCheck,
+  LayoutGrid,
+  Wallet,
+} from "lucide-react";
 import type { StaffRole } from "@/lib/types";
 
 const ADMIN_LINKS = [
   { href: "/admin", label: "Pedidos", icon: ClipboardList },
   { href: "/admin/produtos", label: "Cardápio", icon: UtensilsCrossed },
   { href: "/admin/mesas", label: "Mesas", icon: LayoutGrid },
+  { href: "/admin/caixa", label: "Caixa", icon: Wallet },
   { href: "/admin/configuracoes", label: "Configurações", icon: Settings },
   { href: "/admin/privacidade", label: "Privacidade", icon: ShieldCheck },
   { href: "/admin/ajuda", label: "Como usar", icon: HelpCircle },

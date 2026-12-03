@@ -17,9 +17,25 @@ function slugify(name: string) {
 
 export async function updateOrderStatus(orderId: string, status: OrderStatus) {
   const supabase = await createClient();
-  const { error } = await supabase.from("orders").update({ status }).eq("id", orderId);
+  const update: { status: OrderStatus; cash_register_id?: string | null } = { status };
+  // Pedido de delivery/pickup entra na soma do caixa quando é marcado como
+  // entregue (pedidos de mesa/comanda já são carimbados no fechamento da
+  // conta, em closeTab, então não entram aqui de novo).
+  if (status === "entregue") {
+    const { data: order } = await supabase.from("orders").select("tab_id").eq("id", orderId).single();
+    if (!order?.tab_id) {
+      const { data: openRegister } = await supabase
+        .from("cash_registers")
+        .select("id")
+        .is("closed_at", null)
+        .maybeSingle();
+      update.cash_register_id = openRegister?.id ?? null;
+    }
+  }
+  const { error } = await supabase.from("orders").update(update).eq("id", orderId);
   if (error) throw new Error(error.message);
   revalidatePath("/admin");
+  revalidatePath("/admin/caixa");
 }
 
 export async function updateStoreSettings(data: {

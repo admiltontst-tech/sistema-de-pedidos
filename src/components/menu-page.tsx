@@ -19,12 +19,13 @@ import {
 } from "lucide-react";
 import { useCartStore, cartTotalCents, cartCount } from "@/lib/cart-store";
 import { formatMoney } from "@/lib/money";
+import { paymentLabel } from "@/lib/order-status";
 import { createOrder } from "@/app/actions";
 import type {
   CartItem,
   CategoryWithProducts,
   DeliveryType,
-  PaymentMethod,
+  NewPaymentMethod,
   Product,
   StoreSettings,
 } from "@/lib/types";
@@ -326,7 +327,7 @@ function CheckoutDrawer({
   const [phone, setPhone] = useState("");
   const [deliveryType, setDeliveryType] = useState<DeliveryType>("delivery");
   const [address, setAddress] = useState("");
-  const [payment, setPayment] = useState<PaymentMethod>("pix");
+  const [payment, setPayment] = useState<NewPaymentMethod>("pix");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -364,7 +365,6 @@ function CheckoutDrawer({
         deliveryFeeCents: deliveryFee,
       });
 
-      const paymentLabel = { pix: "Pix", dinheiro: "Dinheiro", cartao: "Cartão" }[payment];
       const lines = [
         `Olá! Novo pedido *#${id.slice(0, 8)}* — ${name}`,
         "",
@@ -383,7 +383,7 @@ function CheckoutDrawer({
         `Total: ${formatMoney(total)}`,
         "",
         deliveryType === "delivery" ? `Entrega em: ${address}` : "Retirada no local",
-        `Pagamento: ${paymentLabel}`,
+        `Pagamento: ${paymentLabel(payment)}`,
         ...(notes.trim() ? [`Obs: ${notes.trim()}`] : []),
       ];
       const whatsappUrl = `https://wa.me/${settings.whatsapp_phone}?text=${encodeURIComponent(
@@ -468,17 +468,17 @@ function CheckoutDrawer({
           )}
           <div className="text-[13px] font-bold text-accent-dark uppercase mt-1">Pagamento</div>
           <div className="flex gap-2.5 flex-wrap">
-            {(["pix", "dinheiro", "cartao"] as PaymentMethod[]).map((p) => (
+            {(["pix", "dinheiro", "credito", "debito"] as NewPaymentMethod[]).map((p) => (
               <button
                 key={p}
                 onClick={() => setPayment(p)}
-                className={`px-3.5 py-2 rounded-lg border-[1.5px] text-[13px] font-semibold capitalize ${
+                className={`px-3.5 py-2 rounded-lg border-[1.5px] text-[13px] font-semibold ${
                   payment === p
                     ? "border-accent bg-accent/10 text-accent-dark"
                     : "border-border text-foreground/80"
                 }`}
               >
-                {p === "cartao" ? "Cartão" : p}
+                {paymentLabel(p)}
               </button>
             ))}
           </div>

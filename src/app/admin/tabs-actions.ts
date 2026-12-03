@@ -91,13 +91,24 @@ export async function addRoundToTab(
 
 export async function closeTab(tabId: string, paymentMethod: PaymentMethod) {
   const supabase = await createClient();
+  const { data: openRegister } = await supabase
+    .from("cash_registers")
+    .select("id")
+    .is("closed_at", null)
+    .maybeSingle();
   const { error } = await supabase
     .from("tabs")
-    .update({ status: "fechada", payment_method: paymentMethod, closed_at: new Date().toISOString() })
+    .update({
+      status: "fechada",
+      payment_method: paymentMethod,
+      closed_at: new Date().toISOString(),
+      cash_register_id: openRegister?.id ?? null,
+    })
     .eq("id", tabId);
   if (error) throw new Error(error.message);
   revalidatePath("/admin/mesas");
   revalidatePath(`/admin/mesas/${tabId}`);
+  revalidatePath("/admin/caixa");
 }
 
 export async function cancelOrderRound(orderId: string) {

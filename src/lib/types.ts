@@ -73,7 +73,10 @@ export type OrderStatus =
   | "cancelado";
 
 export type DeliveryType = "delivery" | "pickup" | "local";
-export type PaymentMethod = "pix" | "dinheiro" | "cartao";
+// "cartao" fica só pra exibir pedidos antigos (histórico) — pedidos novos
+// usam "credito"/"debito" direto.
+export type PaymentMethod = "pix" | "dinheiro" | "cartao" | "credito" | "debito";
+export type NewPaymentMethod = "pix" | "dinheiro" | "credito" | "debito";
 
 export type Order = {
   id: string;
@@ -89,6 +92,7 @@ export type Order = {
   status: OrderStatus;
   created_at: string;
   tab_id: string | null;
+  cash_register_id: string | null;
 };
 
 export type TabKind = "mesa" | "comanda";
@@ -103,9 +107,27 @@ export type Tab = {
   payment_method: PaymentMethod | null;
   opened_at: string;
   closed_at: string | null;
+  cash_register_id: string | null;
 };
 
 export type StaffRole = "admin" | "garcom";
+
+export type CashRegister = {
+  id: string;
+  opening_amount_cents: number;
+  opened_at: string;
+  opened_by: string | null;
+  closed_at: string | null;
+  closed_by: string | null;
+  closing_amount_cents: number | null;
+};
+
+export type CashRegisterTotals = {
+  pix: number;
+  dinheiro: number;
+  credito: number;
+  debito: number;
+};
 
 export type OrderItem = {
   id: string;
