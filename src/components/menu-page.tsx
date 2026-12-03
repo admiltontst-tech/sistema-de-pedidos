@@ -20,6 +20,7 @@ import {
 import { useCartStore, cartTotalCents, cartCount } from "@/lib/cart-store";
 import { formatMoney } from "@/lib/money";
 import { paymentLabel } from "@/lib/order-status";
+import { PixPaymentBox } from "@/components/pix-payment-box";
 import { createOrder } from "@/app/actions";
 import type {
   CartItem,
@@ -321,7 +322,7 @@ function CheckoutDrawer({
   items: CartItem[];
   settings: StoreSettings;
   onBack: () => void;
-  onSubmitted: (orderId: string, whatsappUrl: string) => void;
+  onSubmitted: (orderId: string, whatsappUrl: string, payment: NewPaymentMethod, totalCents: number) => void;
 }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -395,7 +396,7 @@ function CheckoutDrawer({
       } else {
         window.open(whatsappUrl, "_blank");
       }
-      onSubmitted(id, whatsappUrl);
+      onSubmitted(id, whatsappUrl, payment, total);
     } catch (e) {
       whatsappWindow?.close();
       setError(e instanceof Error ? e.message : "Erro ao enviar pedido.");
@@ -541,7 +542,12 @@ export function MenuPage({
   const [showCart, setShowCart] = useState(false);
   const [showCheckout, setShowCheckout] = useState(false);
   const [builderProduct, setBuilderProduct] = useState<Product | null>(null);
-  const [confirmed, setConfirmed] = useState<{ id: string; whatsappUrl: string } | null>(null);
+  const [confirmed, setConfirmed] = useState<{
+    id: string;
+    whatsappUrl: string;
+    payment: NewPaymentMethod;
+    totalCents: number;
+  } | null>(null);
 
   const visibleCategories = categories.filter((c) => c.products.length > 0 && c.slug !== "massas");
   const massasCategory = categories.find((c) => c.slug === "massas");
@@ -561,9 +567,9 @@ export function MenuPage({
     setBuilderProduct(null);
   }
 
-  function handleSubmitted(id: string, whatsappUrl: string) {
+  function handleSubmitted(id: string, whatsappUrl: string, payment: NewPaymentMethod, totalCents: number) {
     setShowCheckout(false);
-    setConfirmed({ id, whatsappUrl });
+    setConfirmed({ id, whatsappUrl, payment, totalCents });
     clear();
   }
 
@@ -935,6 +941,9 @@ export function MenuPage({
             >
               Acompanhar status do pedido
             </a>
+            {confirmed.payment === "pix" && (
+              <PixPaymentBox orderId={confirmed.id} totalCents={confirmed.totalCents} />
+            )}
             <button
               onClick={() => setConfirmed(null)}
               className="mt-5 bg-accent text-accent-ink font-bold px-6 py-3 rounded-lg hover:brightness-95 transition"
