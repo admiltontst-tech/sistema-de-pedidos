@@ -63,6 +63,11 @@ export default function AdminHelpPage() {
             </li>
           </ol>
           <p>A atualização é só clicar no status e escolher o novo — salva na hora, sem precisar confirmar nada.</p>
+          <p className="text-muted text-xs">
+            Quando o cliente escolhe <strong className="text-heading">Pix</strong> no checkout, a tela
+            de confirmação dele já mostra o QR Code e o código &quot;Copia e Cola&quot; com o valor certinho do
+            pedido — a confirmação de que o Pix caiu continua manual, igual sempre foi.
+          </p>
         </Section>
 
         <Section icon={BarChart3} title="Gráficos de faturamento e pedidos">
