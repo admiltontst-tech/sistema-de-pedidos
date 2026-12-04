@@ -30,10 +30,23 @@ function buildAndroidChromeIntent(url: string) {
   return `intent://${host}${pathname}${search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`;
 }
 
+// No iOS, um app instalado na tela inicial roda numa sandbox que não
+// consegue abrir uma aba/janela do Safari por JS nenhum — testado: nem
+// window.open, nem <a target="_blank">, nem o esquema não-documentado
+// "x-safari-https://" (que só pisca uma tela branca e volta pro app). A
+// única saída confiável é copiar o link e o próprio usuário colar no Safari.
+function isIosDevice() {
+  if (typeof navigator === "undefined") return false;
+  const isAppleTouch = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const isIpadOs13Plus = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  return isAppleTouch || isIpadOs13Plus;
+}
+
 function PrintStandaloneFallback() {
   const [copied, setCopied] = useState(false);
   const url = typeof window !== "undefined" ? window.location.href : "";
   const isAndroid = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
+  const isIos = isIosDevice();
 
   function openInBrowser() {
     if (isAndroid) {
@@ -51,6 +64,24 @@ function PrintStandaloneFallback() {
     } catch {
       setCopied(false);
     }
+  }
+
+  if (isIos) {
+    return (
+      <div className="print:hidden flex flex-col items-center gap-2 text-center">
+        <p className="text-muted text-xs max-w-[280px]">
+          O iPhone não deixa abrir o Safari direto de dentro do app instalado. Toque abaixo pra
+          copiar o link, depois abra o Safari e cole na barra de endereço pra imprimir.
+        </p>
+        <button
+          onClick={copyLink}
+          className="flex items-center gap-2 bg-accent text-accent-ink font-bold text-sm px-5 py-2.5 rounded-lg hover:brightness-95 transition"
+        >
+          {copied ? <Check size={16} /> : <Copy size={16} />}
+          {copied ? "Link copiado!" : "Copiar link"}
+        </button>
+      </div>
+    );
   }
 
   return (
