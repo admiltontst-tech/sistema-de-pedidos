@@ -351,7 +351,10 @@ function CheckoutDrawer({
     // o pedido salvar (await) pra só então abrir, navegadores (principalmente
     // em apps com navegador embutido) bloqueiam o window.open por não achar
     // que foi uma ação direta do usuário.
-    const whatsappWindow = window.open("", "_blank");
+    // Pedido no Pix: deixa o cliente ver a tela de confirmação com o QR Code
+    // primeiro, sem o WhatsApp tomando a tela por cima (no celular, abrir o
+    // wa.me faz o próprio sistema trocar pro app do WhatsApp automaticamente).
+    const whatsappWindow = payment === "pix" ? null : window.open("", "_blank");
     setSubmitting(true);
     try {
       const { id } = await createOrder({
@@ -391,10 +394,12 @@ function CheckoutDrawer({
         lines.join("\n")
       )}`;
 
-      if (whatsappWindow) {
-        whatsappWindow.location.href = whatsappUrl;
-      } else {
-        window.open(whatsappUrl, "_blank");
+      if (payment !== "pix") {
+        if (whatsappWindow) {
+          whatsappWindow.location.href = whatsappUrl;
+        } else {
+          window.open(whatsappUrl, "_blank");
+        }
       }
       onSubmitted(id, whatsappUrl, payment, total);
     } catch (e) {
@@ -922,28 +927,43 @@ export function MenuPage({
               <CheckCircle2 size={30} className="text-[#1F9D55]" />
             </div>
             <h3 className="font-display text-[19px] text-heading">Pedido recebido!</h3>
-            <p className="text-muted text-sm mt-2">
-              Agora confirme com a gente pelo WhatsApp — se não abriu automaticamente, toque no
-              botão abaixo.
-            </p>
-            <a
-              href={confirmed.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 mt-4 bg-[#1F9D55] text-white font-bold py-3 rounded-lg"
-            >
-              <MessageCircle size={17} />
-              Abrir WhatsApp
-            </a>
+            {confirmed.payment === "pix" ? (
+              <>
+                <p className="text-muted text-sm mt-2">Pague com Pix abaixo pra confirmar seu pedido:</p>
+                <PixPaymentBox orderId={confirmed.id} totalCents={confirmed.totalCents} />
+                <a
+                  href={confirmed.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 mt-4 bg-[#1F9D55] text-white font-bold py-3 rounded-lg"
+                >
+                  <MessageCircle size={17} />
+                  Enviar confirmação no WhatsApp
+                </a>
+              </>
+            ) : (
+              <>
+                <p className="text-muted text-sm mt-2">
+                  Agora confirme com a gente pelo WhatsApp — se não abriu automaticamente, toque no
+                  botão abaixo.
+                </p>
+                <a
+                  href={confirmed.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 mt-4 bg-[#1F9D55] text-white font-bold py-3 rounded-lg"
+                >
+                  <MessageCircle size={17} />
+                  Abrir WhatsApp
+                </a>
+              </>
+            )}
             <a
               href={`/pedido/${confirmed.id}`}
               className="block mt-3 text-accent-dark font-semibold text-sm underline"
             >
               Acompanhar status do pedido
             </a>
-            {confirmed.payment === "pix" && (
-              <PixPaymentBox orderId={confirmed.id} totalCents={confirmed.totalCents} />
-            )}
             <button
               onClick={() => setConfirmed(null)}
               className="mt-5 bg-accent text-accent-ink font-bold px-6 py-3 rounded-lg hover:brightness-95 transition"
