@@ -20,16 +20,19 @@ async function assertIsOwnerAdmin() {
 export type StaffAccount = { id: string; email: string; role: StaffRole; created_at: string };
 
 export async function listStaffAccounts(): Promise<StaffAccount[]> {
-  await assertIsOwnerAdmin();
+  const currentUser = await assertIsOwnerAdmin();
+  const isDeveloper = (currentUser.user_metadata as { developer?: boolean } | undefined)?.developer === true;
   const admin = createAdminClient();
   const { data, error } = await admin.auth.admin.listUsers();
   if (error) throw new Error(error.message);
-  return data.users.map((u) => ({
-    id: u.id,
-    email: u.email ?? "",
-    role: (u.user_metadata as { role?: string } | undefined)?.role === "garcom" ? "garcom" : "admin",
-    created_at: u.created_at,
-  }));
+  return data.users
+    .filter((u) => isDeveloper || !(u.user_metadata as { developer?: boolean } | undefined)?.developer)
+    .map((u) => ({
+      id: u.id,
+      email: u.email ?? "",
+      role: (u.user_metadata as { role?: string } | undefined)?.role === "garcom" ? "garcom" : "admin",
+      created_at: u.created_at,
+    }));
 }
 
 export async function createStaffAccount(email: string, password: string, role: StaffRole) {
@@ -54,6 +57,13 @@ export async function deleteStaffAccount(userId: string) {
     throw new Error("Você não pode remover o próprio login enquanto está usando ele.");
   }
   const admin = createAdminClient();
+  const { data: targetUser, error: targetError } = await admin.auth.admin.getUserById(userId);
+  if (targetError) throw new Error(targetError.message);
+  const isTargetDeveloper =
+    (targetUser.user?.user_metadata as { developer?: boolean } | undefined)?.developer === true;
+  if (isTargetDeveloper) {
+    throw new Error("Esse login não pode ser removido.");
+  }
   const { error } = await admin.auth.admin.deleteUser(userId);
   if (error) throw new Error(error.message);
   revalidatePath("/admin/configuracoes");
