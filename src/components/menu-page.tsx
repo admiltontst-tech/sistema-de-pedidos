@@ -427,13 +427,14 @@ function CheckoutDrawer({
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-3.5">
+          {/* text-base (16px): abaixo disso o Safari do iPhone dá zoom automático ao focar o campo */}
           <label className="text-[12.5px] font-bold text-muted uppercase">
             Nome
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Seu nome"
-              className="w-full mt-1.5 bg-surface border border-border rounded-lg px-3 py-2.5 text-sm text-foreground"
+              className="w-full mt-1.5 bg-surface border border-border rounded-lg px-3 py-2.5 text-base text-foreground"
             />
           </label>
           <label className="text-[12.5px] font-bold text-muted uppercase">
@@ -442,7 +443,7 @@ function CheckoutDrawer({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="(85) 9 9999-9999"
-              className="w-full mt-1.5 bg-surface border border-border rounded-lg px-3 py-2.5 text-sm text-foreground"
+              className="w-full mt-1.5 bg-surface border border-border rounded-lg px-3 py-2.5 text-base text-foreground"
             />
           </label>
           <div className="text-[13px] font-bold text-accent-dark uppercase mt-1">Entrega</div>
@@ -468,7 +469,7 @@ function CheckoutDrawer({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Rua, número, bairro"
-                className="w-full mt-1.5 bg-surface border border-border rounded-lg px-3 py-2.5 text-sm text-foreground"
+                className="w-full mt-1.5 bg-surface border border-border rounded-lg px-3 py-2.5 text-base text-foreground"
               />
             </label>
           )}
@@ -494,7 +495,7 @@ function CheckoutDrawer({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ex: sem cebola"
-              className="w-full mt-1.5 bg-surface border border-border rounded-lg px-3 py-2.5 text-sm text-foreground"
+              className="w-full mt-1.5 bg-surface border border-border rounded-lg px-3 py-2.5 text-base text-foreground"
             />
           </label>
           <div className="bg-chip border border-chip-border rounded-xl p-3.5 mt-1">
