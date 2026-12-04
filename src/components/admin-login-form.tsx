@@ -28,6 +28,9 @@ export function AdminLoginForm() {
     router.refresh();
   }
 
+  // text-base (16px) nos inputs: abaixo disso o Safari do iPhone dá zoom
+  // automático ao focar o campo, e como o login troca de tela sem recarregar
+  // a página, esse zoom "gruda" e continua no painel depois de entrar.
   return (
     <form onSubmit={handleSubmit} className="flex flex-col">
       <label className="text-[12.5px] font-bold text-muted uppercase block mb-4">
@@ -40,7 +43,7 @@ export function AdminLoginForm() {
             autoComplete="username"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-background border border-border rounded-xl pl-10 pr-3 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition"
+            className="w-full bg-background border border-border rounded-xl pl-10 pr-3 py-3 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition"
           />
         </div>
       </label>
@@ -54,7 +57,7 @@ export function AdminLoginForm() {
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-background border border-border rounded-xl pl-10 pr-10 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition"
+            className="w-full bg-background border border-border rounded-xl pl-10 pr-10 py-3 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition"
           />
           <button
             type="button"
